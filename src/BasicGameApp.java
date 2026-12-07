@@ -39,11 +39,14 @@ public class BasicGameApp implements Runnable {
    
 	public BufferStrategy bufferStrategy;
 	public Image whalePic;
+	public Image eaglePic;
+	public Image fishPic;
 	public Image background;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public whale whale;
+	public fish fish;
 
 
    // Main method definition
@@ -65,8 +68,12 @@ public class BasicGameApp implements Runnable {
 		background = Toolkit.getDefaultToolkit().getImage("background.jpg");
 
 		whalePic = Toolkit.getDefaultToolkit().getImage("whale.png");
-		whale = new whale(10,100);
+		whale = new whale(0,450);
 
+		fishPic = Toolkit.getDefaultToolkit().getImage("fish.png");
+		fish = new fish(1100,450);
+
+		eaglePic = Toolkit.getDefaultToolkit().getImage("eagle.png");
 
 	}// BasicGameApp()
 
@@ -89,13 +96,34 @@ public class BasicGameApp implements Runnable {
 		}
 	}
 
+	public void push(){
+		if(whale.hitbox.intersects(fish.hitbox) && whale.isPushing == false){
+
+			whale.isPushing = true;
+
+			if(Math.abs(whale.xpos+whale.width/2 - fish.xpos+fish.width/2) < Math.abs(whale.ypos+whale.height/2 - fish.ypos+fish.height/2)){
+				whale.dx = whale.dx * -1;
+				fish.dx = fish.dx * -1;
+			}
+
+			if(Math.abs(whale.xpos+whale.width/2 - fish.xpos+fish.width/2) < Math.abs(whale.ypos+whale.height/2 - fish.ypos+fish.height/2)){
+				whale.dy = whale.dy * -1;
+				fish.dy = fish.dy * -1;
+			}
+
+		}
+		if(!whale.hitbox.intersects(fish.hitbox)){
+			whale.isPushing = false;
+		}
+	}
 
 	public void moveThings()
 	{
 		whale.move();
-
+		fish.move();
+		push();
 	}
-	
+
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep
@@ -144,8 +172,10 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(background, 0, 0, 1200, 800, null);
 
 		g.drawImage(whalePic, whale.xpos, whale.ypos, whale.width, whale.height, null);
+		g.drawRect(whale.xpos, whale.ypos, whale.hitbox.width, whale.hitbox.height);
 
-
+		g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
+		g.drawRect(fish.xpos, fish.ypos, fish.hitbox.width, fish.hitbox.height);
 
 		g.dispose();
 
