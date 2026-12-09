@@ -11,20 +11,25 @@ public class fish {
     public int height;
     public boolean isAlive;         //a boolean to denote if the hero is alive or dead.
     public Rectangle hitbox;
+    public int trueXPos;
+    public int trueYPos;
 
     public fish(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
         dx = -10;
         dy = 10;
-        width = 100;
-        height = 80;
+        width = 80;
+        height = 60;
         isAlive = true;
+        trueXPos = xpos+width/2;
+        trueYPos = ypos+height/2;
     } // constructor
 
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        wrap();
         bounce();
         hitbox = new Rectangle(xpos, ypos, width, height);
     }
@@ -41,6 +46,14 @@ public class fish {
         }
         if(ypos < 450){
             dy = -1 * dy;
+        }
+    }
+    public void wrap(){
+        if (xpos > 1200-width){
+            xpos = 0;
+        }
+        if (xpos < 0){
+            xpos = 1200-width;
         }
     }
 }

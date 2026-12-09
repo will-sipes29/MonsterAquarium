@@ -41,15 +41,20 @@ public class BasicGameApp implements Runnable {
 	public Image whalePic;
 	public Image eaglePic;
 	public Image fishPic;
+	public Image shrimpPic;
 	public Image background;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public whale whale;
 	public fish fish;
+	public eagle eagle;
+	public shrimp shrimp1;
+	public shrimp shrimp2;
 
 
-   // Main method definition
+
+	// Main method definition
    // This is the code that runs first and automatically
 	public static void main(String[] args) {
 		BasicGameApp ex = new BasicGameApp();   //creates a new instance of the game
@@ -74,6 +79,11 @@ public class BasicGameApp implements Runnable {
 		fish = new fish(1100,450);
 
 		eaglePic = Toolkit.getDefaultToolkit().getImage("eagle.png");
+		eagle = new eagle(0,0);
+
+		shrimpPic = Toolkit.getDefaultToolkit().getImage("shrimp.png");
+		shrimp1 = new shrimp(200,600, -5,5);
+		shrimp2 = new shrimp(1000,600,5,5);
 
 	}// BasicGameApp()
 
@@ -101,19 +111,35 @@ public class BasicGameApp implements Runnable {
 
 			whale.isPushing = true;
 
-			if(Math.abs(whale.xpos+whale.width/2 - fish.xpos+fish.width/2) < Math.abs(whale.ypos+whale.height/2 - fish.ypos+fish.height/2)){
-				whale.dx = whale.dx * -1;
-				fish.dx = fish.dx * -1;
-			}
-
-			if(Math.abs(whale.xpos+whale.width/2 - fish.xpos+fish.width/2) < Math.abs(whale.ypos+whale.height/2 - fish.ypos+fish.height/2)){
+			if(Math.abs(whale.xpos-fish.xpos) < Math.abs(whale.ypos-fish.ypos)){
 				whale.dy = whale.dy * -1;
 				fish.dy = fish.dy * -1;
 			}
-
+			if(Math.abs(whale.ypos-fish.ypos) < Math.abs(whale.xpos-fish.xpos)){
+				whale.dx = whale.dx * -1;
+				fish.dx = fish.dx * -1;
+			}
 		}
 		if(!whale.hitbox.intersects(fish.hitbox)){
 			whale.isPushing = false;
+		}
+	}
+
+	public void eat(){
+		if(eagle.hitbox.intersects(fish.hitbox)){
+			fish.isAlive = false;
+		}
+		if(shrimp1.hitbox.intersects(fish.hitbox)){
+			shrimp1.xpos = (int)(Math.random()*1200);
+			shrimp1.ypos = (int)(Math.random()*350+450);
+			fish.width = fish.width+10;
+			fish.height = fish.height+10;
+		}
+		if(shrimp2.hitbox.intersects(fish.hitbox)){
+			shrimp2.xpos = (int)(Math.random()*1200);
+			shrimp2.ypos = (int)(Math.random()*350+450);
+			fish.width = fish.width+10;
+			fish.height = fish.height+10;
 		}
 	}
 
@@ -121,6 +147,10 @@ public class BasicGameApp implements Runnable {
 	{
 		whale.move();
 		fish.move();
+		eagle.move();
+		shrimp1.move();
+		shrimp2.move();
+		eat();
 		push();
 	}
 
@@ -174,8 +204,19 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(whalePic, whale.xpos, whale.ypos, whale.width, whale.height, null);
 		g.drawRect(whale.xpos, whale.ypos, whale.hitbox.width, whale.hitbox.height);
 
-		g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
-		g.drawRect(fish.xpos, fish.ypos, fish.hitbox.width, fish.hitbox.height);
+		if(fish.isAlive == true){
+			g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
+			g.drawRect(fish.xpos, fish.ypos, fish.hitbox.width, fish.hitbox.height);
+		}
+
+		g.drawImage(eaglePic, eagle.xpos, eagle.ypos, eagle.width, eagle.height, null);
+		g.drawRect(eagle.xpos, eagle.ypos, eagle.hitbox.width, eagle.hitbox.height);
+
+		g.drawImage(shrimpPic, shrimp1.xpos, shrimp1.ypos, shrimp1.width, shrimp1.height, null);
+		g.drawRect(shrimp1.xpos, shrimp1.ypos, shrimp1.hitbox.width, shrimp1.hitbox.height);
+
+		g.drawImage(shrimpPic, shrimp2.xpos, shrimp2.ypos, shrimp2.width, shrimp2.height, null);
+		g.drawRect(shrimp2.xpos, shrimp2.ypos, shrimp2.hitbox.width, shrimp2.hitbox.height);
 
 		g.dispose();
 

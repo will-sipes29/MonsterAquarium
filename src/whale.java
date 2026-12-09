@@ -12,6 +12,8 @@ public class whale {
     public boolean isAlive;         //a boolean to denote if the hero is alive or dead.
     public Rectangle hitbox;
     public boolean isPushing;
+    public int trueXPos;
+    public int trueYPos;
 
     public whale(int pXpos, int pYpos) {
         xpos = pXpos;
@@ -21,6 +23,8 @@ public class whale {
         width = 250;
         height = 120;
         isAlive = true;
+        trueXPos = xpos+width/2;
+        trueYPos = ypos+height/2;
     } // constructor
 
     public void move() {
