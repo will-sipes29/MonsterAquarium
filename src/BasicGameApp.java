@@ -70,7 +70,7 @@ public class BasicGameApp implements Runnable {
       
       setUpGraphics();
 
-		background = Toolkit.getDefaultToolkit().getImage("background.jpg");
+		background = Toolkit.getDefaultToolkit().getImage("background.png");
 
 		whalePic = Toolkit.getDefaultToolkit().getImage("whale.png");
 		whale = new whale(0,450);
@@ -82,8 +82,8 @@ public class BasicGameApp implements Runnable {
 		eagle = new eagle(0,0);
 
 		shrimpPic = Toolkit.getDefaultToolkit().getImage("shrimp.png");
-		shrimp1 = new shrimp(200,600, -5,5);
-		shrimp2 = new shrimp(1000,600,5,5);
+		shrimp1 = new shrimp(200,400, -(int)(Math.random()*10),(int)(Math.random()*10));
+		shrimp2 = new shrimp(1000,400,(int)(Math.random()*10),-(int)(Math.random()*10));
 
 	}// BasicGameApp()
 
@@ -131,15 +131,17 @@ public class BasicGameApp implements Runnable {
 		}
 		if(shrimp1.hitbox.intersects(fish.hitbox)){
 			shrimp1.xpos = (int)(Math.random()*1200);
-			shrimp1.ypos = (int)(Math.random()*350+450);
-			fish.width = fish.width+10;
-			fish.height = fish.height+10;
+			shrimp1.ypos = (int)(Math.random()*350+250);
+			shrimp1.dx = -(int)(Math.random()*10);
+			shrimp1.dy = (int)(Math.random()*10);
+			fish.food();
 		}
 		if(shrimp2.hitbox.intersects(fish.hitbox)){
 			shrimp2.xpos = (int)(Math.random()*1200);
-			shrimp2.ypos = (int)(Math.random()*350+450);
-			fish.width = fish.width+10;
-			fish.height = fish.height+10;
+			shrimp2.ypos = (int)(Math.random()*350+250);
+			shrimp2.dx = (int)(Math.random()*10);
+			shrimp2.dy = -(int)(Math.random()*10);
+			fish.food();
 		}
 	}
 

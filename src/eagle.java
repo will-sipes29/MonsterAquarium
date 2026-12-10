@@ -18,7 +18,7 @@ public class eagle {
         xpos = pXpos;
         ypos = pYpos;
         dx = 20;
-        dy = 28;
+        dy = 22;
         width = 120;
         height = 100;
         isAlive = true;
@@ -36,7 +36,7 @@ public class eagle {
     public void swoop(){
         dy = dy-1;
         if(ypos < 0){
-            dy = 28;
+            dy = 22;
         }
         if(xpos > 1200-width){
             dx = -1 * dx;

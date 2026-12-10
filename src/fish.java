@@ -38,13 +38,13 @@ public class fish {
         if(xpos > 1200-width){
             dx = -1 * dx;
         }
-        if(ypos >800-height){
+        if(ypos > 800-height){
             dy = -1 * dy;
         }
         if(xpos < 0){
             dx = -1 * dx;
         }
-        if(ypos < 450){
+        if(ypos < 250){
             dy = -1 * dy;
         }
     }
@@ -55,6 +55,10 @@ public class fish {
         if (xpos < 0){
             xpos = 1200-width;
         }
+    }
+    public void food(){
+        width = width + 10;
+        height = height + 10;
     }
 }
 

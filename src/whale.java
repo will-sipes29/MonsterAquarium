@@ -44,7 +44,7 @@ public class whale {
         if(xpos < 0){
             dx = -1 * dx;
         }
-        if(ypos < 450){
+        if(ypos < 250){
             dy = -1 * dy;
         }
     }
