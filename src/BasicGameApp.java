@@ -82,8 +82,8 @@ public class BasicGameApp implements Runnable {
 		eagle = new eagle(0,0);
 
 		shrimpPic = Toolkit.getDefaultToolkit().getImage("shrimp.png");
-		shrimp1 = new shrimp(200,400, -(int)(Math.random()*10),(int)(Math.random()*10));
-		shrimp2 = new shrimp(1000,400,(int)(Math.random()*10),-(int)(Math.random()*10));
+		shrimp1 = new shrimp(200,400, -(int)(Math.random()*9)+1,(int)(Math.random()*9)+1);
+		shrimp2 = new shrimp(1000,400,(int)(Math.random()*9)+1,-(int)(Math.random()*9)+1);
 
 	}// BasicGameApp()
 
@@ -111,14 +111,30 @@ public class BasicGameApp implements Runnable {
 
 			whale.isPushing = true;
 
-			if(Math.abs(whale.xpos-fish.xpos) < Math.abs(whale.ypos-fish.ypos)){
-				whale.dy = whale.dy * -1;
-				fish.dy = fish.dy * -1;
+//			if(Math.abs(whale.xpos-fish.xpos) < Math.abs(whale.ypos-fish.ypos)){
+//				whale.dy = whale.dy * -1;
+//				fish.dy = fish.dy * -1;
+//			}
+//			if(Math.abs(whale.ypos-fish.ypos) < Math.abs(whale.xpos-fish.xpos)){
+//				whale.dx = whale.dx * -1;
+//				fish.dx = fish.dx * -1;
+//			}
+
+			if(whale.xpos-(fish.xpos+fish.width) == Math.abs(whale.dx+fish.dx)){ //checks for collision left of whale
+				System.out.println("left");
 			}
-			if(Math.abs(whale.ypos-fish.ypos) < Math.abs(whale.xpos-fish.xpos)){
-				whale.dx = whale.dx * -1;
-				fish.dx = fish.dx * -1;
+			if((whale.xpos+ whale.width)-fish.xpos == Math.abs(whale.dx+fish.dx)){ //checks for collision right of whale
+				System.out.println("right");
 			}
+
+			if(whale.ypos-(fish.ypos+fish.height) == Math.abs(whale.dy+fish.dy)){ //checks for collision bottom of whale
+
+				System.out.println("bottom");
+			}
+			if((whale.ypos+ whale.height)-fish.ypos == Math.abs(whale.dy+fish.dy)){ //checks for collision top of whale
+				System.out.println("top");
+			}
+
 		}
 		if(!whale.hitbox.intersects(fish.hitbox)){
 			whale.isPushing = false;
@@ -132,15 +148,15 @@ public class BasicGameApp implements Runnable {
 		if(shrimp1.hitbox.intersects(fish.hitbox)){
 			shrimp1.xpos = (int)(Math.random()*1200);
 			shrimp1.ypos = (int)(Math.random()*350+250);
-			shrimp1.dx = -(int)(Math.random()*10);
-			shrimp1.dy = (int)(Math.random()*10);
+			shrimp1.dx = -(int)(Math.random()*9)+1;
+			shrimp1.dy = (int)(Math.random()*9)+1;
 			fish.food();
 		}
 		if(shrimp2.hitbox.intersects(fish.hitbox)){
 			shrimp2.xpos = (int)(Math.random()*1200);
 			shrimp2.ypos = (int)(Math.random()*350+250);
-			shrimp2.dx = (int)(Math.random()*10);
-			shrimp2.dy = -(int)(Math.random()*10);
+			shrimp2.dx = (int)(Math.random()*9)+1;
+			shrimp2.dy = -(int)(Math.random()*9)+1;
 			fish.food();
 		}
 	}
