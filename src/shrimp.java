@@ -17,8 +17,8 @@ public class shrimp {
     public shrimp(int pXpos, int pYpos, int pdx, int pdy) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 5;
-        dy = -5;
+        dx = (int)(Math.random()*9)+1;
+        dy = -((int)(Math.random()*9))+1;
         width = 40;
         height = 40;
         isAlive = true;
@@ -27,9 +27,9 @@ public class shrimp {
     } // constructor
 
     public void move() {
+        bounce();
         xpos = xpos + dx;
         ypos = ypos + dy;
-        bounce();
         hitbox = new Rectangle(xpos, ypos, width, height);
     }
 
@@ -45,14 +45,6 @@ public class shrimp {
         }
         if(ypos < 250){
             dy = -1 * dy;
-        }
-    }
-    public void wrap(){
-        if (xpos > 1200-width){
-            xpos = 0;
-        }
-        if (xpos < 0){
-            xpos = 1200-width;
         }
     }
 }

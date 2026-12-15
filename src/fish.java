@@ -13,25 +13,39 @@ public class fish {
     public Rectangle hitbox;
     public int trueXPos;
     public int trueYPos;
+    public int topy;
+    public int bottomy;
+    public int rightx;
+    public int leftx;
 
     public fish(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = -10;
-        dy = 10;
+        dx = -(((int)(Math.random()*10))+5);
+        dy = ((int)(Math.random()*10))+5;
         width = 80;
         height = 60;
         isAlive = true;
         trueXPos = xpos+width/2;
         trueYPos = ypos+height/2;
+        topy = ypos;
+        bottomy = ypos + height;
+        rightx = xpos + width;
+        leftx = xpos;
     } // constructor
 
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        topy = ypos;
+        bottomy = ypos + height;
+        rightx = xpos + width;
+        leftx = xpos;
         wrap();
         bounce();
-        hitbox = new Rectangle(xpos, ypos, width, height);
+        if(isAlive == true){
+            hitbox = new Rectangle(xpos, ypos, width, height);
+        }
     }
 
     public void bounce(){
@@ -56,7 +70,7 @@ public class fish {
             xpos = 1200-width;
         }
     }
-    public void food(){
+    public void grow(){
         width = width + 10;
         height = height + 10;
     }

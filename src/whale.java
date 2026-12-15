@@ -14,22 +14,34 @@ public class whale {
     public boolean isPushing;
     public int trueXPos;
     public int trueYPos;
+    public int topy;
+    public int bottomy;
+    public int rightx;
+    public int leftx;
 
     public whale(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 10;
-        dy = 10;
+        dx = ((int)(Math.random()*10))+5;
+        dy = ((int)(Math.random()*10))+5;
         width = 250;
         height = 120;
         isAlive = true;
         trueXPos = xpos+width/2;
         trueYPos = ypos+height/2;
+        topy = ypos;
+        bottomy = ypos + height;
+        rightx = xpos + width;
+        leftx = xpos;
     } // constructor
 
     public void move() {
         xpos = xpos + dx;
         ypos = ypos + dy;
+        topy = ypos;
+        bottomy = ypos + height;
+        rightx = xpos + width;
+        leftx = xpos;
         bounce();
         hitbox = new Rectangle(xpos, ypos, width, height);
     }
