@@ -48,16 +48,19 @@ public class BasicGameApp implements Runnable {
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	public whale whale;
-	public fish fish;
+	ArrayList<fish> fishes = new ArrayList<>();
 	public eagle eagle;
 	public shrimp shrimp1;
 	public shrimp shrimp2;
+
+	public int maxFishes = 7;
 
 	// Main method definition
    // This is the code that runs first and automatically
 	public static void main(String[] args) {
 		BasicGameApp ex = new BasicGameApp();   //creates a new instance of the game
-		new Thread(ex).start();                 //creates a threads & starts up the code in the run( ) method  
+		new Thread(ex).start();                 //creates a threads & starts up the code in the run( ) method
+
 	}
 
 
@@ -75,7 +78,7 @@ public class BasicGameApp implements Runnable {
 		whale = new whale(0,450);
 
 		fishPic = Toolkit.getDefaultToolkit().getImage("fish.png");
-		fish = new fish(1100,450);
+		fishes.add(new fish(1100,450));
 
 		eaglePic = Toolkit.getDefaultToolkit().getImage("eagle.png");
 		eagle = new eagle(0,0);
@@ -105,73 +108,77 @@ public class BasicGameApp implements Runnable {
 		}
 	}
 
-	public void push(){
-		if(whale.hitbox.intersects(fish.hitbox) && whale.isPushing == false){
+	public void push(ArrayList<fish> fishes){
 
-			whale.isPushing = true;
+		for (fish f: fishes) {
 
-//			if(Math.abs(whale.xpos-fish.xpos) < Math.abs(whale.ypos-fish.ypos)){
-//				whale.dy = whale.dy * -1;
-//				fish.dy = fish.dy * -1;
-//			}
-//			if(Math.abs(whale.ypos-fish.ypos) < Math.abs(whale.xpos-fish.xpos)){
-//				whale.dx = whale.dx * -1;
-//				fish.dx = fish.dx * -1;
-//			}
+			if (whale.hitbox.intersects(f.hitbox) && whale.isPushing == false) {
 
-			if(Math.abs(whale.leftx-fish.rightx) <= Math.abs(whale.dx)+Math.abs(fish.dx)){ //checks for collision left of whale
-				whale.dx = whale.dx * -1;
-				fish.dx = -(fish.dx + 1);
+				whale.isPushing = true;
+
+				if (Math.abs(whale.leftx - f.rightx) <= Math.abs(whale.dx) + Math.abs(f.dx)) { //checks for collision left of whale
+					whale.dx = whale.dx * -1;
+					f.dx = -(f.dx + 1);
+				}
+				if (Math.abs(whale.rightx - f.leftx) <= Math.abs(whale.dx) + Math.abs(f.dx)) { //checks for collision right of whale
+					whale.dx = whale.dx * -1;
+					f.dx = -(f.dx + 1);
+				}
+
+				if (Math.abs(whale.bottomy - f.topy) <= Math.abs(whale.dy) + Math.abs(f.dy)) { //checks for collision bottom of whale
+					whale.dy = whale.dy * -1;
+					f.dy = -(f.dy + 1);
+				}
+				if (Math.abs(whale.topy - f.bottomy) <= Math.abs(whale.dy) + Math.abs(f.dy)) { //checks for collision top of whale
+					whale.dy = whale.dy * -1;
+					f.dy = -(f.dy + 1);
+				}
+
 			}
-			if(Math.abs(whale.rightx-fish.leftx) <= Math.abs(whale.dx)+Math.abs(fish.dx)){ //checks for collision right of whale
-				whale.dx = whale.dx * -1;
-				fish.dx = -(fish.dx + 1);
+			if (!whale.hitbox.intersects(f.hitbox)) {
+				whale.isPushing = false;
 			}
-
-			if(Math.abs(whale.bottomy-fish.topy) <= Math.abs(whale.dy)+Math.abs(fish.dy)){ //checks for collision bottom of whale
-				whale.dy = whale.dy * -1;
-				fish.dy = -(fish.dy + 1);
-			}
-			if(Math.abs(whale.topy-fish.bottomy) <= Math.abs(whale.dy)+Math.abs(fish.dy)){ //checks for collision top of whale
-				whale.dy = whale.dy * -1;
-				fish.dy = -(fish.dy + 1);
-			}
-
-		}
-		if(!whale.hitbox.intersects(fish.hitbox)){
-			whale.isPushing = false;
 		}
 	}
 
-	public void eat(){
-		if(eagle.hitbox.intersects(fish.hitbox)){
-			fish.isAlive = false;
-		}
-		if(shrimp1.hitbox.intersects(fish.hitbox)){
-			shrimp1.xpos = (int)(Math.random()*800+200);
-			shrimp1.ypos = (int)(Math.random()*150+350);
-			shrimp1.dx = -((int)(Math.random()*9)+1);
-			shrimp1.dy = (int)(Math.random()*9)+1;
-			fish.grow();
-		}
-		if(shrimp2.hitbox.intersects(fish.hitbox)){
-			shrimp2.xpos = (int)(Math.random()*800+200);
-			shrimp2.ypos = (int)(Math.random()*150+350);
-			shrimp2.dx = (int)(Math.random()*9)+1;
-			shrimp2.dy = -((int)(Math.random()*9)+1);
-			fish.grow();
+	public void eat(ArrayList<fish> fishes){
+
+		for (fish f: new ArrayList<>(fishes)) {
+			if (eagle.hitbox.intersects(f.hitbox)) {
+				fishes.remove(f);
+			}
+			if (shrimp1.hitbox.intersects(f.hitbox)) {
+				shrimp1.xpos = (int) (Math.random() * 800 + 200);
+				shrimp1.ypos = (int) (Math.random() * 150 + 350);
+				shrimp1.dx = -((int) (Math.random() * 9) + 1);
+				shrimp1.dy = (int) (Math.random() * 9) + 1;
+				if (fishes.size() < maxFishes){
+					fishes.add(new fish(f.xpos, f.ypos));
+				}
+			}
+			if (shrimp2.hitbox.intersects(f.hitbox)) {
+				shrimp2.xpos = (int) (Math.random() * 800 + 200);
+				shrimp2.ypos = (int) (Math.random() * 150 + 350);
+				shrimp2.dx = (int) (Math.random() * 9) + 1;
+				shrimp2.dy = -((int) (Math.random() * 9) + 1);
+				f.grow();
+				if (fishes.size() < maxFishes){
+					fishes.add(new fish(f.xpos, f.ypos));
+				}
+			}
 		}
 	}
 
-	public void moveThings()
-	{
+	public void moveThings(){
+		for (fish f: fishes){
+			f.move();
+		}
 		whale.move();
-		fish.move();
 		eagle.move();
 		shrimp1.move();
 		shrimp2.move();
-		eat();
-		push();
+		eat(fishes);
+		push(fishes);
 	}
 
    //Pauses or sleeps the computer for the amount specified in milliseconds
@@ -224,9 +231,11 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(whalePic, whale.xpos, whale.ypos, whale.width, whale.height, null);
 		g.drawRect(whale.xpos, whale.ypos, whale.hitbox.width, whale.hitbox.height);
 
-		if(fish.isAlive == true){
-			g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
-			g.drawRect(fish.xpos, fish.ypos, fish.hitbox.width, fish.hitbox.height);
+		for (fish f: fishes){
+			if(f.isAlive == true){
+				g.drawImage(fishPic, f.xpos, f.ypos, f.width, f.height, null);
+				g.drawRect(f.xpos, f.ypos, f.hitbox.width, f.hitbox.height);
+			}
 		}
 
 		g.drawImage(eaglePic, eagle.xpos, eagle.ypos, eagle.width, eagle.height, null);

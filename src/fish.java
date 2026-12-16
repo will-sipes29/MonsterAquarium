@@ -32,6 +32,7 @@ public class fish {
         bottomy = ypos + height;
         rightx = xpos + width;
         leftx = xpos;
+        hitbox = new Rectangle(xpos, ypos, width, height);
     } // constructor
 
     public void move() {
