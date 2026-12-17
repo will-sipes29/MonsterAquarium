@@ -18,7 +18,7 @@ import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import java.util.ArrayList;
+import java.util.ArrayList; // array info from https://www.w3schools.com/java/java_arraylist.asp
 
 //*******************************************************************************
 // Class Definition Section
@@ -112,9 +112,9 @@ public class BasicGameApp implements Runnable {
 
 		for (fish f: fishes) {
 
-			if (whale.hitbox.intersects(f.hitbox) && whale.isPushing == false) {
+			if (whale.hitbox.intersects(f.hitbox) && whale.isPushingFish == false) {
 
-				whale.isPushing = true;
+				whale.isPushingFish = true;
 
 				if (Math.abs(whale.leftx - f.rightx) <= Math.abs(whale.dx) + Math.abs(f.dx)) { //checks for collision left of whale
 					whale.dx = whale.dx * -1;
@@ -136,8 +136,34 @@ public class BasicGameApp implements Runnable {
 
 			}
 			if (!whale.hitbox.intersects(f.hitbox)) {
-				whale.isPushing = false;
+				whale.isPushingFish = false;
 			}
+		}
+
+		if (whale.hitbox.intersects(eagle.hitbox) && whale.isPushingEagle == false) {
+
+			whale.isPushingEagle = true;
+			whale.health = whale.health - 1;
+			if(whale.health <= 0){
+				whale.isAlive = false;
+			}
+
+			if (Math.abs(whale.leftx - eagle.rightx) <= Math.abs(whale.dx) + Math.abs(eagle.dx)) { //checks for collision left of whale
+				eagle.dx = eagle.dx * -1;
+			}
+			if (Math.abs(whale.rightx - eagle.leftx) <= Math.abs(whale.dx) + Math.abs(eagle.dx)) { //checks for collision right of whale
+				eagle.dx = eagle.dx * -1;
+			}
+
+			if (Math.abs(whale.bottomy - eagle.topy) <= Math.abs(whale.dy) + Math.abs(eagle.dy)) { //checks for collision bottom of whale
+				eagle.dy = eagle.dy * -1;
+			}
+			if (Math.abs(whale.topy - eagle.bottomy) <= Math.abs(whale.dy) + Math.abs(eagle.dy)) { //checks for collision top of whale
+				eagle.dy = eagle.dy * -1;
+			}
+		}
+		if (!whale.hitbox.intersects(eagle.hitbox)) {
+			whale.isPushingEagle = false;
 		}
 	}
 
@@ -152,7 +178,7 @@ public class BasicGameApp implements Runnable {
 				shrimp1.ypos = (int) (Math.random() * 150 + 350);
 				shrimp1.dx = -((int) (Math.random() * 9) + 1);
 				shrimp1.dy = (int) (Math.random() * 9) + 1;
-				if (fishes.size() < maxFishes){
+				if (fishes.size() <= maxFishes){
 					fishes.add(new fish(f.xpos, f.ypos));
 				}
 			}
@@ -162,7 +188,7 @@ public class BasicGameApp implements Runnable {
 				shrimp2.dx = (int) (Math.random() * 9) + 1;
 				shrimp2.dy = -((int) (Math.random() * 9) + 1);
 				f.grow();
-				if (fishes.size() < maxFishes){
+				if (fishes.size() <= maxFishes){
 					fishes.add(new fish(f.xpos, f.ypos));
 				}
 			}
@@ -228,8 +254,10 @@ public class BasicGameApp implements Runnable {
 
 		g.drawImage(background, 0, 0, 1200, 800, null);
 
-		g.drawImage(whalePic, whale.xpos, whale.ypos, whale.width, whale.height, null);
-		g.drawRect(whale.xpos, whale.ypos, whale.hitbox.width, whale.hitbox.height);
+		if(whale.isAlive == true){
+			g.drawImage(whalePic, whale.xpos, whale.ypos, whale.width, whale.height, null);
+			g.drawRect(whale.xpos, whale.ypos, whale.hitbox.width, whale.hitbox.height);
+		}
 
 		for (fish f: fishes){
 			if(f.isAlive == true){
